@@ -7,21 +7,16 @@ public class CatalogoAutorizacoes{
         this.autorizacoes = new ArrayList<AutorizacaoExame>();
     }
 
-    public void adicionar(AutorizacaoExame autorizacao){
-        this.autorizacoes.add(autorizacao);
+    public void adicionar(AutorizacaoExame nova) {
+        autorizacoes.add(nova);
     }
 
-    public AutorizacaoExame buscarPorCodigo(int codigo){
+    public AutorizacaoExame buscarPorCodigo(int codigo) {
         for (int i = 0; i < autorizacoes.size(); i++) {
-            AutorizacaoExame aut = autorizacoes.get(i);
-            if (aut.getCodigo() == codigo) {
-                return aut;
+            if (autorizacoes.get(i).getCodigo() == codigo) {
+                return autorizacoes.get(i);
             }
         }
         return null;
-    }
-
-    public ArrayList<AutorizacaoExame> getAutorizacoes(){
-        return this.autorizacoes;
     }
 }

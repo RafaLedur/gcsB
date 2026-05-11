@@ -27,7 +27,12 @@ public class App {
                 case 2:
                     listarUsuarios(usuarios);
                     break;
-                case3:
+                case 3:
+                    criarAutorizacao();
+                    break;
+                case 4:
+                    validarAutorizacao();
+                    break;
                 default:
                     System.out.println("opcao invalida");
                     break;
@@ -101,5 +106,63 @@ public class App {
                 System.out.println("Cracha: " + a.getCracha());
             }
         }
+    }
+    public void criarAutorizacao() {
+        System.out.println("ID do Médico:");
+        int idMed = in.nextInt();
+        Medico medico = (Medico) buscarUsuarioPorId(idMed, tipoUsuario.MEDICO);
+
+        System.out.println("ID do Paciente:");
+        int idPac = in.nextInt();
+        Paciente paciente = (Paciente) buscarUsuarioPorId(idPac, tipoUsuario.PACIENTE);
+
+        if (medico == null || paciente == null) {
+            System.out.println("Erro: Médico ou Paciente não encontrados.");
+            return;
+        }
+
+        System.out.println("Escolha o Exame:");
+        Exame[] examesDisponiveis = Exame.values();
+        for (int i = 0; i < disponiveis.length; i++) {
+            System.out.println("[" + i + "] " + disponiveis[i]);
+        }
+        int escolha = in.nextInt();
+        Exame exameEscolhido = disponiveis[escolha];
+
+        AutorizacaoExame nova = new AutorizacaoExame(medico, paciente, exameEscolhido);
+        catalogo.adicionar(nova);
+        System.out.println("Autorização gerada! Código: " + nova.getCodigo());
+    }
+
+    public void validarAutorizacao() {
+        System.out.println("Digite o código da autorização:");
+        int codigo = in.nextInt();
+        in.nextLine();
+
+        AutorizacaoExame aut = catalogo.buscarPorCodigo(codigo);
+        if (aut == null) {
+            System.out.println("Autorização inexistente.");
+            return;
+        }
+
+        System.out.println("Digite a data do exame (dd/MM/yyyy):");
+        String dataInput = in.nextLine();
+        
+        try {
+            LocalDate dataRealizacao = LocalDate.parse(dataInput, DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+            aut.realizarExame(dataRealizacao);
+            System.out.println("Exame validado e realizado com sucesso!");
+        } catch (Exception e) {
+            System.out.println("Erro na validação: " + e.getMessage());
+        }
+    }
+    private Usuario buscarUsuarioPorId(int id, tipoUsuario tipo) {
+        for (int i = 0; i < usuarios.size(); i++) {
+            Usuario u = usuarios.get(i);
+            if (u.getId() == id && u.getTipo() == tipo) {
+                return u;
+            }
+        }
+        return null;
     }
 }
