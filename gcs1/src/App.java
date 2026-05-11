@@ -7,12 +7,15 @@ public class App {
 
         int opcao;
         ArrayList<Usuario> usuarios = new ArrayList<Usuario>();
+        CatalogoAutorizacoes catalogo = new CatalogoAutorizacoes();
         Scanner in = new Scanner(System.in);
 
         do {
             System.out.println("[0] Sair");
             System.out.println("[1] Cadastrar usuario");
             System.out.println("[2] Listar usuarios");
+            System.out.println("[3] Criar Autorização (Médico)");
+            System.out.println("[4] Validar/Realizar Exame");
 
             opcao = in.nextInt();
             switch (opcao) {
