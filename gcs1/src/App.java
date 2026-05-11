@@ -24,6 +24,7 @@ public class App {
                 case 2:
                     listarUsuarios(usuarios);
                     break;
+                case3:
                 default:
                     System.out.println("opcao invalida");
                     break;
